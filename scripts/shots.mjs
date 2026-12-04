@@ -101,7 +101,8 @@ async function contextFor(device) {
 
 /**
  * scripts/seeds/<id>.mjs may export `prepare(page, project)` (run before
- * navigation, handed the project so it can reach the same origin), `path`,
+ * navigation, handed the project so it can reach the same origin), `act(page)`
+ * (run after the load, to drive the app into the state worth showing), `path`,
  * `themes` (the looks the product has, when that is not both) and `localOnly`
  * (why the live site cannot be captured, so only a SHOTS_ORIGIN run takes it).
  */
@@ -129,6 +130,7 @@ async function capture(project, seed, themes) {
     const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
     const status = response?.status() ?? 0;
     if (status >= 400) throw new Error(`HTTP ${status}`);
+    if (seed?.act) await seed.act(page);
     await page.waitForTimeout(SETTLE_MS);
 
     const shots = new Map();

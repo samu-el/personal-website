@@ -385,6 +385,10 @@ A project may ship `scripts/seeds/<id>.mjs` to change how it is captured:
   photographing. An empty first-run screen is a true picture of nothing.
   fantasy.et signs in through its own guest mode; Monee is handed a demo
   ledger (`monee-ledger.json`, rebased so its latest day is today).
+- **`act(page)`**: runs after the load, to drive the app into that state.
+  Trivia Streak signs up as a guest and stops mid-round, on question 2 of
+  today's five. Its `prepare` serves an empty `config.js` first, so the run
+  plays offline and never writes a player to the production league.
 - **`path`**: where to land, if not the site root.
 - **`themes`**: the looks the product has, when that is not both. LYVID and
   Jeopardy are dark by design (`['dark']`): one capture, written as `<id>.webp`
