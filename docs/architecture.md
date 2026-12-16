@@ -376,6 +376,12 @@ build) is reloaded after the switch, which keeps whatever state it holds in
 storage. Two identical pictures fail the run rather than ship one image under
 two names.
 
+The same run refreshes each project's mark: `scripts/logos.mjs` opens the
+live site, takes the sharpest favicon it links for the light scheme (or
+`/favicon.ico`), lets the browser decode it (ICO frames are often BMP, which
+sharp cannot read) and writes it to `src/assets/logos/<id>.png` at the size of
+the file it replaces. A site with no usable icon keeps its old one.
+
 `SHOTS_ORIGIN=http://localhost:<port> npm run shots <id>` points one project
 at a local run of its build, for a redesign that is not deployed yet.
 
