@@ -39,6 +39,11 @@ jobs:
       - name: Capture
         run: node scripts/shots.mjs ${{ inputs.projects }}
 
+      # Each project's mark, from the favicon its site serves. A site with no
+      # usable icon keeps its old file, so this warns instead of failing.
+      - name: Refresh logos
+        run: node scripts/logos.mjs ${{ inputs.projects }} || echo "::warning::Some logos kept their previous file."
+
       # An unreadable or absurd image should fail here, not in the deploy.
       - name: Build with the new screenshots
         run: npm run build:fast
@@ -51,9 +56,9 @@ jobs:
 
           # Staged first: `git diff` alone ignores untracked files, so the
           # first capture looked like no change and skipped the push.
-          git add src/assets/previews
-          if git diff --cached --quiet -- src/assets/previews; then
-            echo "The captured screenshots are identical to the committed ones."
+          git add src/assets/previews src/assets/logos
+          if git diff --cached --quiet -- src/assets/previews src/assets/logos; then
+            echo "The captured screenshots and logos are identical to the committed ones."
             exit 0
           fi
 
@@ -66,4 +71,4 @@ jobs:
 
           echo "### Screenshots updated" >> "$GITHUB_STEP_SUMMARY"
           echo "Pushed to \`previews/auto\`. Open a pull request from that branch to ship them." >> "$GITHUB_STEP_SUMMARY"
-          git diff --stat HEAD~1 -- src/assets/previews >> "$GITHUB_STEP_SUMMARY" || true
+          git diff --stat HEAD~1 -- src/assets/previews src/assets/logos >> "$GITHUB_STEP_SUMMARY" || true

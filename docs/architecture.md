@@ -376,6 +376,12 @@ build) is reloaded after the switch, which keeps whatever state it holds in
 storage. Two identical pictures fail the run rather than ship one image under
 two names.
 
+The same run refreshes each project's mark: `scripts/logos.mjs` opens the
+live site, takes the sharpest favicon it links for the light scheme (or
+`/favicon.ico`), lets the browser decode it (ICO frames are often BMP, which
+sharp cannot read) and writes it to `src/assets/logos/<id>.png` at the size of
+the file it replaces. A site with no usable icon keeps its old one.
+
 `SHOTS_ORIGIN=http://localhost:<port> npm run shots <id>` points one project
 at a local run of its build, for a redesign that is not deployed yet.
 
@@ -386,6 +392,7 @@ A project may ship `scripts/seeds/<id>.mjs` to change how it is captured:
   fantasy.et signs in through its own guest mode; Monee is handed a demo
   ledger (`monee-ledger.json`, rebased so its latest day is today).
 - **`act(page)`**: runs after the load, to drive the app into that state.
+  fantasy.et skips the first-visit tour card that sits over the bench.
   Trivia Streak signs up as a guest and stops mid-round, on question 2 of
   today's five. Its `prepare` serves an empty `config.js` first, so the run
   plays offline and never writes a player to the production league.
