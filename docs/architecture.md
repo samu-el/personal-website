@@ -392,6 +392,7 @@ A project may ship `scripts/seeds/<id>.mjs` to change how it is captured:
   fantasy.et signs in through its own guest mode; Monee is handed a demo
   ledger (`monee-ledger.json`, rebased so its latest day is today).
 - **`act(page)`**: runs after the load, to drive the app into that state.
+  fantasy.et skips the first-visit tour card that sits over the bench.
   Trivia Streak signs up as a guest and stops mid-round, on question 2 of
   today's five. Its `prepare` serves an empty `config.js` first, so the run
   plays offline and never writes a player to the production league.

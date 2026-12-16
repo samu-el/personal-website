@@ -26,3 +26,18 @@ export async function prepare(page, project) {
     page.locator('#teamId').press('Enter'),
   ]);
 }
+
+/**
+ * A first visit offers a guided tour in a card over the bench. Skipping it
+ * leaves the squad as a returning player sees it. Nothing happens when the
+ * card is not there. @param {import('playwright').Page} page
+ */
+export async function act(page) {
+  const skip = page.getByRole('button', { name: /^skip$/i }).first();
+  try {
+    await skip.waitFor({ state: 'visible', timeout: 8000 });
+    await skip.click();
+  } catch {
+    // No tour card on this build.
+  }
+}
