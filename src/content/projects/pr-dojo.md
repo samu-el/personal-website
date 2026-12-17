@@ -12,8 +12,8 @@ repoPrivate: true
 demo: 'https://pr-dojo.smr.et'
 featured: true
 stats:
-  - { label: 'Catalog', value: '36 PRs' }
-  - { label: 'Stacks', value: 'Python + JS / TS' }
+  - { label: 'Catalog', value: '579 PRs' }
+  - { label: 'Stacks', value: '11, Python to Elixir' }
   - { label: 'Grader', value: 'Claude' }
 ---
 
@@ -30,10 +30,10 @@ The grader replies to each comment inline (correct, partially correct, not an is
 in the key), points at what you missed on the exact line, and scores the review: severity-weighted
 coverage of the planted issues, the right verdict, and a penalty per false positive.
 
-The catalog has 36 PRs across Django, FastAPI, Django Ninja, React, Next.js, Vite and plain
-TypeScript. 21 are curated at three difficulties per framework. 15 are real pull requests from
-open-source projects such as netbox, saleor, excalidraw, vite and hono: the diff as first sent to
-review, and an answer key built from what reviewers made the authors change.
+The catalog has 579 PRs in 24 categories across 11 stacks: Python, JS / TS, Go, Rust, JVM, .NET,
+Ruby, PHP, mobile, C / C++ and Elixir. 305 are curated at three difficulties per framework. 274 are
+real pull requests from open-source projects such as netbox, saleor, excalidraw, vite and hono: the
+diff as first sent to review, and an answer key built from what reviewers made the authors change.
 
 ## Stack
 
